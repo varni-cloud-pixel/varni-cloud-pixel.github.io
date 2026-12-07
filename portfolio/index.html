@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Varnika Sri's Data Analytics portfolio featuring Excel, Power BI, ML and business analytics projects.">
+  <title>Varnika Sri M | Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #3478c7;
+      --sky: #eaf4ff;
+      --ink: #243247;
+      --muted: #68778b;
+      --line: #e5ebf2;
+      --white: #fff;
+      --bg: #f8fbff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.7;
+    }
+    h1, h2, h3, .brand { font-family: "Manrope", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, 90%); margin: auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand { font-size: 21px; font-weight: 800; color: var(--navy); }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 25px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      background: linear-gradient(120deg, #f5faff, #eaf4ff 65%, #f8fbff);
+      padding: 105px 0 100px;
+    }
+    .hero-content { max-width: 760px; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--blue);
+      background: #dceeff;
+      border-radius: 30px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 23px;
+    }
+    .hero h1 {
+      color: var(--navy);
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.12;
+      letter-spacing: -2.5px;
+      margin-bottom: 22px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 650px;
+      margin-bottom: 30px;
+    }
+    .actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 21px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .btn-primary { color: white; background: var(--blue); }
+    .btn-primary:hover { background: var(--navy); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #cbd9e9; color: var(--navy); background: white; }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    section { padding: 82px 0; }
+    .section-heading { margin-bottom: 35px; }
+    .section-heading small {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 12px;
+    }
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 38px);
+      color: var(--navy);
+      margin: 7px 0 8px;
+      letter-spacing: -1px;
+    }
+    .section-heading p { color: var(--muted); max-width: 650px; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+    .about-copy p { color: var(--muted); margin-bottom: 15px; }
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 25px;
+      border-radius: 14px;
+    }
+    .info-card h3 { color: var(--navy); margin-bottom: 14px; }
+    .info-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .info-row:last-child { border: 0; }
+    .info-row strong { display: block; font-size: 13px; color: var(--navy); }
+    .info-row span { font-size: 14px; color: var(--muted); }
+
+    .skills-section { background: var(--bg); }
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .skill-card {
+      padding: 23px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+    }
+    .skill-card h3 { color: var(--navy); font-size: 17px; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--sky);
+      color: #285b91;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .project-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: white;
+      transition: .2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(20,43,74,.08);
+    }
+    .project-top {
+      min-height: 125px;
+      padding: 24px;
+      background: linear-gradient(135deg, #eaf4ff, #f7faff);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .project-icon { font-size: 35px; }
+    .project-number { color: #8aa8c9; font-weight: 800; font-size: 13px; }
+    .project-body { padding: 24px; }
+    .project-body h3 { color: var(--navy); font-size: 19px; margin-bottom: 9px; }
+    .project-body p { color: var(--muted); font-size: 14px; margin-bottom: 17px; }
+    .project-status {
+      display: inline-block;
+      color: #26734d;
+      background: #e7f7ee;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .project-status.progress { color: #8a6416; background: #fff5dc; }
+    .project-links { display: flex; gap: 17px; margin-top: 18px; }
+    .project-links a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .project-links a:hover { color: var(--navy); }
+
+    /* ===== Certificates ===== */
+    .cert-section { background: var(--bg); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: .2s;
+    }
+    .cert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(20,43,74,.08);
+    }
+    .cert-thumb {
+      padding: 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--sky);
+      cursor: zoom-in;
+      display: block;
+    }
+    .cert-thumb img { width: 100%; height: auto; display: block; }
+    .cert-info { padding: 20px 23px 24px; }
+    .cert-info h3 { color: var(--navy); font-size: 16px; }
+    .cert-info p { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+    .cert-info a { color: var(--blue); font-size: 13px; font-weight: 700; }
+    .cert-info a:hover { color: var(--navy); }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20,43,74,.88);
+      padding: 24px;
+    }
+    .lightbox[hidden] { display: none; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 8px;
+      background: white;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      font-size: 38px;
+      line-height: 1;
+      color: white;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .contact-box {
+      background: var(--navy);
+      color: white;
+      padding: 45px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+    .contact-box h2 { font-size: 30px; margin-bottom: 9px; }
+    .contact-box p { color: #d1deed; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-links a {
+      padding: 10px 15px;
+      background: white;
+      color: var(--navy);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    footer {
+      padding: 25px 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .about-grid, .skill-grid, .project-grid, .cert-grid { grid-template-columns: 1fr; }
+      .hero { padding: 75px 0; }
+      section { padding: 62px 0; }
+      .contact-box { padding: 30px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { flex-wrap: wrap; }
+      .hero h1 { letter-spacing: -1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a class="brand" href="#home">Varnika<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <span class="eyebrow">M.Sc. AI & DS Student</span>
+        <h1>Hello, I'm<br><span>Varnika Sri M</span></h1>
+        <p>
+          Aspiring Data Analyst with a foundation in Artificial Intelligence and Machine Learning, passionate about turning raw data into meaningful insights. 
+	  I use Excel and Power BI to analyse data, understand business performance, and create clear visualisations. 
+	  I also have foundational knowledge of Python, AI, and Machine Learning, and I'm continuously developing my skills in data-driven problem-solving and intelligent technologies.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+          <a class="btn btn-outline" href="mailto:mathivarni3@gmail.com">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-heading">
+        <small>Get to know me</small>
+        <h2>About Me</h2>
+        <p>A little about my education, interests, and professional direction.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            I am a postgraduate student pursuing an M.Sc. in Artificial Intelligence and Data Science at Bharathidasan University. 
+	    I completed my undergraduate degree in Information Technology, building a foundation in computing and emerging technologies.
+          </p>
+          <p>
+            I am developing my skills in Data Analytics and Business Intelligence through practical projects involving data preparation, analysis, KPI reporting, and interactive dashboards 	    using Excel and Power BI. Alongside analytics, I have foundational knowledge of Artificial Intelligence, Machine Learning, and Python, and I am exploring how these technologies 	    can be applied to real-world problems.
+          </p>
+          <p>
+	    My current focus is strengthening my analytical thinking, programming, and technical skills while gaining practical experience in data analysis, machine learning concepts, and 	    intelligent solutions that support better business decisions.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>Education</h3>
+          <div class="info-row">
+            <strong>M.Sc. Artificial Intelligence & Data Science  | CGPA: 8.96 </strong>
+            <span>Bharathidasan University · 2025–Present</span>
+          </div>
+          <div class="info-row">
+            <strong>B.Sc. Information Technology  | CGPA: 8.23 </strong>
+            <span>Jamal Mohamed College · 2022–2025</span>
+          </div>
+          <div class="info-row">
+            <strong>Career Interest</strong>
+            <span>Data Analytics · Data Science . Machine Learning . Artificial Intelligence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<section class="skills-section" id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <small>What I work with</small>
+      <h2>Skills & Tools</h2>
+      <p>Technical skills, tools, and concepts I have learned and continue to develop through practical experience.</p>
+    </div>
+
+    <div class="skill-grid">
+
+      <div class="skill-card">
+        <h3>Data Analytics & Business Intelligence</h3>
+        <div class="tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">SQL – Basic</span>
+          <span class="tag">Data Cleaning</span>
+          <span class="tag">Exploratory Data Analysis</span>
+          <span class="tag">Pivot Tables</span>
+          <span class="tag">KPI Analysis</span>
+          <span class="tag">Business Analytics</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Visualisation</h3>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Interactive Dashboards</span>
+          <span class="tag">Data Visualisation</span>
+          <span class="tag">Charts & Reports</span>
+          <span class="tag">Data Storytelling</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>AI & Machine Learning</h3>
+        <div class="tags">
+          <span class="tag">Artificial Intelligence</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Natural Language Processing</span>
+          <span class="tag">Generative AI</span>
+          <span class="tag">Large Language Models</span>
+          <span class="tag">RAG</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Programming & Data Libraries</h3>
+        <div class="tags">
+          <span class="tag">Python – Basic</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Pandas</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <h3>Tools & Platforms</h3>
+        <div class="tags">
+          <span class="tag">Jupyter Notebook</span>
+          <span class="tag">Google Colab</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading">
+        <small>My work</small>
+        <h2>Featured Projects</h2>
+        <p>Practical projects exploring business performance, customer behaviour, and marketing analytics.</p>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-icon">📊</span>
+            <span class="project-number">PROJECT 01</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status">Completed</span>
+            <h3>Business Sales & Profitability Analysis</h3>
+            <p>
+              Analysed sales and profitability performance across products,
+              categories, and regions. Built an interactive dashboard to
+              present key business metrics and support performance comparisons.
+            </p>
+            <div class="tags">
+              <span class="tag">Excel</span><span class="tag">Power BI</span>
+              <span class="tag">Dashboard</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/varni-cloud-pixel/business-sales-profitability-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-icon">👥</span>
+            <span class="project-number">PROJECT 02</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status">Completed</span>
+            <h3>Customer Churn Analysis</h3>
+            <p>
+              Explored customer churn and retention patterns through data
+              preparation and analysis. Created a dashboard with key metrics
+              and visualisations to make customer trends easier to understand.
+            </p>
+            <div class="tags">
+              <span class="tag">Excel</span><span class="tag">Power BI</span>
+              <span class="tag">Customer Analytics</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/varni-cloud-pixel/customer-churn-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <span class="project-icon">📈</span>
+            <span class="project-number">PROJECT 03</span>
+          </div>
+          <div class="project-body">
+            <span class="project-status progress">Completed</span>
+            <h3>Marketing Campaign Performance Analysis</h3>
+            <p>
+              Analysing campaign performance using revenue, spend,
+              conversions, ROAS, CTR, and CPA. Comparing campaign channels
+              to understand performance and marketing effectiveness.
+            </p>
+            <div class="tags">
+              <span class="tag">Excel</span><span class="tag">Pivot Tables</span>
+              <span class="tag">Marketing Analytics</span>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/varni-cloud-pixel/marketing-campaign-performance-analysis" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cert-section" id="certificates">
+    <div class="container">
+      <div class="section-heading">
+        <small>Learning & development</small>
+        <h2>Certificates & Simulations</h2>
+        <p>Professional learning experiences that complement my academic studies.</p>
+      </div>
+      <div class="cert-grid">
+
+        <div class="cert-card">
+          <button class="cert-thumb" type="button" data-full="images/tata-certificate.png" aria-label="View Tata certificate larger">
+            <img src="images/tata-certificate.png" alt="Tata GenAI Powered Data Analytics Job Simulation certificate for Varnika Sri" loading="lazy">
+          </button>
+          <div class="cert-info">
+            <h3>Tata – GenAI Powered Data Analytics Job Simulation</h3>
+            <p>Forage · Virtual job simulation · December 2026</p>
+            <a href="https://www.theforage.com/simulations/tata/data-analytics-t3zr/completed" target="_blank" rel="noopener">View completion page ↗</a>
+          </div>
+        </div>
+
+        <div class="cert-card">
+          <button class="cert-thumb" type="button" data-full="images/deloitte-certificate.png" aria-label="View Deloitte certificate larger">
+            <img src="images/deloitte-certificate.png" alt="Deloitte Australia Data Analytics Job Simulation certificate for Varnika Sri" loading="lazy">
+          </button>
+          <div class="cert-info">
+            <h3>Deloitte Australia – Data Analytics Job Simulation</h3>
+            <p>Forage · Virtual job simulation · December 2026</p>
+            <a href="https://www.theforage.com/simulations/deloitte-au/data-analytics-s5zy/completed" target="_blank" rel="noopener">View completion page ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>Let's Connect.</h2>
+          <p>I'm open to connecting with professionals and exploring entry-level opportunities in data analytics.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:mathivarni3@gmail.com">Email Me</a>
+          <a href="https://github.com/varni-cloud-pixel" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/varnika-sri-714a50421" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Varnika Sri. Built with care.
+  </div>
+</footer>
+
+<!-- Certificate lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" type="button" aria-label="Close">×</button>
+  <img src="" alt="Certificate enlarged">
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  (function () {
+    const lb = document.getElementById("lightbox");
+    const lbImg = lb.querySelector("img");
+    const close = () => { lb.hidden = true; lbImg.src = ""; };
+
+    document.querySelectorAll(".cert-thumb").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lbImg.src = btn.dataset.full;
+        lb.hidden = false;
+      });
+    });
+
+    lb.addEventListener("click", e => { if (e.target !== lbImg) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>
